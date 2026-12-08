@@ -1,0 +1,9 @@
+{
+  "name": "socialverify-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Privacy-safe security awareness simulation backend",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": { "cors": "^2.8.5", "express": "^4.21.2" }
+}
