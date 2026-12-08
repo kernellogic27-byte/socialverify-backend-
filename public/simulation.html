@@ -1,28 +1,132 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SocialVerify Awareness Simulation</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SocialVerify Security Simulation</title>
   <link rel="stylesheet" href="/assets/style.css">
 </head>
 <body>
-  <main class="panel">
-    <div class="eyebrow">SOCIALVERIFY · SECURITY AWARENESS</div>
-    <h1>This was a training simulation.</h1>
-    <p>You opened a simulated campaign link. In a real situation, pause and check the sender and destination before entering information or following a link.</p>
-    <ul>
-      <li>Check the website address carefully.</li>
-      <li>Be cautious of urgent messages and unexpected requests.</li>
-      <li>Never enter your password on a page reached through an untrusted link.</li>
-    </ul>
-    <p class="note">This demonstration does not request or collect passwords or personal information.</p>
+
+  <main class="panel" id="simulation">
+
+    <div class="eyebrow">SOCIALVERIFY SECURITY LAB</div>
+
+    <div class="simulation-tag">
+      ⚠ AUTHORIZED TRAINING SIMULATION
+    </div>
+
+    <div class="skull" aria-hidden="true">☠</div>
+
+    <h1 class="warning-title">YOU HAVE BEEN HACKED</h1>
+
+    <p class="warning-text">
+      Your device is being examined in this simulated security exercise.
+    </p>
+
+    <div class="scan-box">
+      <div class="scan-heading">
+        <span>SIMULATED SECURITY SCAN</span>
+        <span id="percentage">0%</span>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progress"></div>
+      </div>
+
+      <div class="scan-status" id="status">
+        Initializing simulation...
+      </div>
+    </div>
+
+    <div class="terminal" id="terminal">
+      <p>> Initializing security environment...</p>
+    </div>
+
+    <div class="reveal" id="reveal" hidden>
+      <div class="success-icon">✓</div>
+      <h2>THIS WAS A SIMULATION</h2>
+
+      <p>
+        You were not hacked. No files, passwords, or personal information
+        were accessed or collected.
+      </p>
+
+      <h3>Security lessons</h3>
+      <ul>
+        <li>Check links before opening them.</li>
+        <li>Be careful with urgent security warnings.</li>
+        <li>Never enter passwords on suspicious pages.</li>
+      </ul>
+
+      <p class="note">
+        SocialVerify helps demonstrate how deceptive online messages
+        can look. Stay alert and stay secure.
+      </p>
+    </div>
+
+    <p class="footer-note">
+      SOCIALVERIFY · SECURITY AWARENESS TRAINING
+    </p>
+
   </main>
+
   <script>
-    const id = location.pathname.split('/').pop();
-    fetch(`/api/events/${encodeURIComponent(id)}`, {
-      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'demo' })
-    }).catch(() => {});
+    const progress = document.getElementById("progress");
+    const percentage = document.getElementById("percentage");
+    const status = document.getElementById("status");
+    const terminal = document.getElementById("terminal");
+    const reveal = document.getElementById("reveal");
+
+    const messages = [
+      "Checking simulated security signals...",
+      "Examining demonstration environment...",
+      "Running simulated threat assessment...",
+      "Analyzing sample warning patterns...",
+      "Preparing security awareness report..."
+    ];
+
+    let value = 0;
+    let messageIndex = 0;
+
+    const scan = setInterval(() => {
+      value += Math.floor(Math.random() * 5) + 2;
+
+      if (value >= 100) value = 100;
+
+      progress.style.width = value + "%";
+      percentage.textContent = value + "%";
+
+      if (value >= messageIndex * 20 && messageIndex < messages.length) {
+        status.textContent = messages[messageIndex];
+
+        const line = document.createElement("p");
+        line.textContent = "> " + messages[messageIndex];
+        terminal.appendChild(line);
+
+        messageIndex++;
+      }
+
+      if (value >= 100) {
+        clearInterval(scan);
+        status.textContent = "Simulation completed.";
+
+        setTimeout(() => {
+          reveal.hidden = false;
+          reveal.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+          const id = location.pathname.split("/").pop();
+
+          fetch(`/api/events/${encodeURIComponent(id)}`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "demo" })
+          }).catch(() => {});
+        }, 1000);
+      }
+    }, 350);
   </script>
+
 </body>
 </html>
