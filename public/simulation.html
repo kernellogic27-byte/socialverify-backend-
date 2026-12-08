@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SocialVerify Awareness Simulation</title>
+  <link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+  <main class="panel">
+    <div class="eyebrow">SOCIALVERIFY · SECURITY AWARENESS</div>
+    <h1>This was a training simulation.</h1>
+    <p>You opened a simulated campaign link. In a real situation, pause and check the sender and destination before entering information or following a link.</p>
+    <ul>
+      <li>Check the website address carefully.</li>
+      <li>Be cautious of urgent messages and unexpected requests.</li>
+      <li>Never enter your password on a page reached through an untrusted link.</li>
+    </ul>
+    <p class="note">This demonstration does not request or collect passwords or personal information.</p>
+  </main>
+  <script>
+    const id = location.pathname.split('/').pop();
+    fetch(`/api/events/${encodeURIComponent(id)}`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ type: 'demo' })
+    }).catch(() => {});
+  </script>
+</body>
+</html>
